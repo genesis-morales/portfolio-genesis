@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import privacyAssets from './scripts/privacy-assets.mjs';
 
+const productionOrigin = 'https://genesismorales.dev/';
+
 const reservedDomains = [
   'example', 'example.com', 'example.net', 'example.org', 'invalid',
   'test', 'localhost', 'local', 'internal', 'home.arpa',
@@ -50,4 +52,16 @@ export function createPortfolioConfig(site) {
   });
 }
 
-export default createPortfolioConfig(resolvePublicSite(process.env.PORTFOLIO_SITE_URL));
+function siteForEnvironment() {
+  const environment = process.env.VERCEL_ENV;
+  if (environment && environment !== 'production') return undefined;
+
+  const site = resolvePublicSite(process.env.PORTFOLIO_SITE_URL);
+  if (environment === 'production' && site !== productionOrigin) {
+    throw new Error(`PORTFOLIO_SITE_URL en Vercel Production debe ser ${productionOrigin}`);
+  }
+
+  return site;
+}
+
+export default createPortfolioConfig(siteForEnvironment());

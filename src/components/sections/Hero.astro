@@ -12,7 +12,7 @@ const copy = ui[locale];
 const { heading, accent, description } = copy.pages.home;
 ---
 
-<section class="hero">
+<section class="hero" id={locale === "es" ? "home" : undefined}>
   <p class="eyebrow">{profile.name} / {copy.specialty}</p>
   <h1>{`${heading} `}<br /><span class="accent">{accent}</span></h1>
   <p class="hero-description">{description}</p>
