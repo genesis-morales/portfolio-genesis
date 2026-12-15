@@ -1,0 +1,40 @@
+---
+import { labEntries } from "../../data/lab";
+import { ui } from "../../i18n/ui";
+import type { Locale } from "../../lib/routes";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale];
+const labels = copy.projects;
+---
+
+<section class="editorial-section" aria-label={copy.labHeading}>
+  {labEntries.map((entry) => {
+    const { title, description } = entry.copy[locale];
+    return (
+      <article class="lab-entry">
+        <h2>{title}</h2>
+        <p>{description}</p>
+        {entry.technologies?.length ? (
+          <p class="entry-meta">{entry.technologies.join(" · ")}</p>
+        ) : null}
+        {entry.status && (
+          <p class="entry-meta"><strong>{labels.status}</strong> {labels.statuses[entry.status]}</p>
+        )}
+        {entry.repository && (
+          <a
+            class="text-link"
+            href={entry.repository}
+            aria-label={`${labels.viewRepository}: ${title}`}
+          >
+            {labels.viewRepository} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </article>
+    );
+  })}
+</section>

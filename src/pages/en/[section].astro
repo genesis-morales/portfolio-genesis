@@ -1,0 +1,14 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import PortfolioPage from "../../components/layout/PortfolioPage.astro";
+import { sectionPaths } from "../../lib/routes";
+
+export function getStaticPaths() {
+  return sectionPaths("en");
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props;
+---
+
+<PortfolioPage locale="en" page={page} />

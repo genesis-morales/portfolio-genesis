@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { ui } from "../../i18n/ui";
+import type { Locale, PageKey } from "../../lib/routes";
+import About from "../sections/About.astro";
+import Contact from "../sections/Contact.astro";
+import Home from "../sections/Home.astro";
+import Lab from "../sections/Lab.astro";
+import Projects from "../sections/Projects.astro";
+import Services from "../sections/Services.astro";
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const copy = ui[locale].pages[page];
+---
+
+<Layout locale={locale} page={page}>
+  {page === "home" ? (
+    <Home locale={locale} />
+  ) : (
+    <>
+      <p class="eyebrow">{copy.label}</p>
+      <h1 lang={page === "lab" ? "en" : undefined}>{`${copy.heading} `}<span class="accent">{copy.accent}</span></h1>
+      {page !== "projects" && <p>{copy.description}</p>}
+      {page === "about" && <About locale={locale} />}
+      {page === "projects" && <Projects locale={locale} />}
+      {page === "lab" && <Lab locale={locale} />}
+      {page === "services" && <Services locale={locale} />}
+      {page === "contact" && <Contact locale={locale} />}
+    </>
+  )}
+</Layout>

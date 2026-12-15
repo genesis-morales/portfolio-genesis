@@ -1,0 +1,20 @@
+---
+import type { Project } from "../../data/projects";
+import type { Locale } from "../../lib/routes";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  locale: Locale;
+  projects: readonly Project[];
+  headingLevel: 2 | 3;
+  id?: string;
+}
+
+const { locale, projects, headingLevel, id } = Astro.props;
+---
+
+<div class="project-grid" id={id}>
+  {projects.map((project) => (
+    <ProjectCard locale={locale} project={project} headingLevel={headingLevel} />
+  ))}
+</div>

@@ -1,0 +1,65 @@
+---
+import { seoCopy } from "../i18n/seo";
+import { routes, type Locale, type PageKey } from "../lib/routes";
+import { serializeStructuredData } from "../lib/seo";
+
+interface Props {
+  locale: Locale;
+  page?: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const { pages, siteName, socialImageAlt } = seoCopy[locale];
+const pageCopy = page ? pages[page] : undefined;
+const title = pageCopy?.title ?? `404 · Página no encontrada / Page not found | ${siteName}`;
+const description = pageCopy?.description;
+const openGraphLocales = { es: "es_CR", en: "en_US" } satisfies Record<Locale, string>;
+const otherLocale = locale === "es" ? "en" : "es";
+const site = Astro.site;
+
+const absoluteMetadata = site && page && {
+  canonical: new URL(routes[page][locale], site).href,
+  es: new URL(routes[page].es, site).href,
+  en: new URL(routes[page].en, site).href,
+  image: new URL("/og/portfolio.png", site).href,
+  structuredData: serializeStructuredData(site, locale, page),
+};
+---
+
+<title>{title}</title>
+{pageCopy && <meta name="description" content={description} />}
+<meta name="theme-color" content="#F7F5EF" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+{pageCopy && (
+  <>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={openGraphLocales[locale]} />
+    <meta property="og:locale:alternate" content={openGraphLocales[otherLocale]} />
+  </>
+)}
+
+{absoluteMetadata ? (
+  <>
+    <link rel="canonical" href={absoluteMetadata.canonical} />
+    <link rel="alternate" hreflang="es" href={absoluteMetadata.es} />
+    <link rel="alternate" hreflang="en" href={absoluteMetadata.en} />
+    <link rel="alternate" hreflang="x-default" href={absoluteMetadata.es} />
+    <meta property="og:url" content={absoluteMetadata.canonical} />
+    <meta property="og:image" content={absoluteMetadata.image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteMetadata.image} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <script is:inline type="application/ld+json" set:html={absoluteMetadata.structuredData}></script>
+  </>
+) : <meta name="robots" content="noindex" />}

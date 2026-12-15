@@ -1,0 +1,39 @@
+---
+import { ui } from "../i18n/ui";
+import type { Locale } from "../lib/routes";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale].cv;
+const files = {
+  es: "Genesis_Morales_CV_ES.pdf",
+  en: "Genesis_Morales_CV_EN.pdf",
+};
+const options = ["es", "en"] as const;
+---
+
+<div class="cv">
+  <a class="cta" href={`/cv/${files[locale]}`} download={files[locale]}>
+    {copy.download}
+  </a>
+  <details>
+    <summary aria-label={copy.chooseLanguage}><span aria-hidden="true">⌄</span></summary>
+    <ul class="cv-menu">
+      {options.map((language) => (
+        <li>
+          <a
+            href={`/cv/${files[language]}`}
+            download={files[language]}
+            lang={language}
+            hreflang={language}
+          >
+            {ui[language].languageName} (PDF)
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</div>

@@ -1,24 +1,42 @@
 ---
-import '../styles/global.css'
+import "../styles/global.css";
+import SEOHead from "../components/SEOHead.astro";
+import Footer from "../components/layout/Footer.astro";
+import Nav from "../components/layout/Nav.astro";
+import { ui } from "../i18n/ui";
+import type { Locale, PageKey } from "../lib/routes";
 
 interface Props {
-  title: string
+  locale: Locale;
+  page?: PageKey;
 }
-const { title } = Astro.props
+
+const { locale, page } = Astro.props;
+const copy = ui[locale];
+const fonts = [
+  "poppins-latin-400.woff2",
+  "poppins-latin-500.woff2",
+  "poppins-latin-600.woff2",
+  "playfair-display-latin-500.woff2",
+];
 ---
-<!DOCTYPE html>
-<html class="dark" lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>{title}</title>
-  <meta name="description" content="Full Stack Developer & Freelancer — React, Spring Boot, Laravel, Astro.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-</head>
-<body>
-  <slot />
-</body>
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {fonts.map((font) => (
+      <link rel="preload" href={`/fonts/${font}`} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
+    <SEOHead locale={locale} page={page} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.skipLink}</a>
+    <Nav locale={locale} page={page} />
+    <main class="site-container" id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
