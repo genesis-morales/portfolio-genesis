@@ -1,0 +1,11 @@
+# Requisitos funcionales
+- Seis páginas ES/EN: Inicio, Sobre mí, Proyectos, The Lab, Servicios, Contacto. Cada una accesible por URL directa y sin JS para contenido principal.
+- Inicio: lema traducido exactamente «Construyendo tecnología con intención.» / «Building technology with intention.»; CTA proyectos y servicios; tres destacados HMAP, CAPCA, DevCoach; enlace al Lab.
+- Sobre mí: texto y trayectoria del mockup; eliminar completamente foto, placeholder y columna vacía. Formación en Ingeniería Informática, graduación pendiente; no afirmar título obtenido. CV bilingüe.
+- Proyectos: siete tarjetas y filtros Todos, Ingeniería, Experiencia profesional, Freelance, Producto propio. Mantener clasificación y orden del mockup; filtros accesibles, estado visible, todos los proyectos disponibles en HTML inicial.
+- Lab: AI Agents, Moodle Guardian Backend (enlace real), Software Quality. No afirmar que Moodle Guardian utiliza IA ni que está desplegado.
+- Servicios: desarrollo web/software, automatización, IA aplicada, QA; CTA solicitar cotización a contacto. Sin tarifas ni promesas de resultados.
+- Contacto: correo y GitHub; LinkedIn solo tras verificar URL. Sin teléfono ni foto.
+- CV: PDFs aprobados en public/cv, botón principal sin flecha, descarga del idioma activo, selector separado para ambos idiomas. Verificar nombres, contenido y MIME.
+- Idioma: conservar sección equivalente al cambiar idioma; navegación, textos, etiquetas accesibles y metadatos traducidos. Sin redirecciones forzadas por navegador.
+- No añadir casos de estudio inventados: preparar estructura opcional, publicar solo contenido comprobado y aprobado.
