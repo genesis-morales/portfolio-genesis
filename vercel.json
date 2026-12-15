@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/sobre-mi/index.html", "destination": "/sobre-mi/", "permanent": true },
+    { "source": "/proyectos/index.html", "destination": "/proyectos/", "permanent": true },
+    { "source": "/lab/index.html", "destination": "/lab/", "permanent": true },
+    { "source": "/servicios/index.html", "destination": "/servicios/", "permanent": true },
+    { "source": "/contacto/index.html", "destination": "/contacto/", "permanent": true },
+    { "source": "/en/index.html", "destination": "/en/", "permanent": true },
+    { "source": "/en/about/index.html", "destination": "/en/about/", "permanent": true },
+    { "source": "/en/projects/index.html", "destination": "/en/projects/", "permanent": true },
+    { "source": "/en/lab/index.html", "destination": "/en/lab/", "permanent": true },
+    { "source": "/en/services/index.html", "destination": "/en/services/", "permanent": true },
+    { "source": "/en/contact/index.html", "destination": "/en/contact/", "permanent": true }
+  ]
+}

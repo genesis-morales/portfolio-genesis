@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { routes } from "../lib/routes";
+---
+
+<Layout locale="es">
+  <section class="hero" aria-labelledby="not-found-heading">
+    <p class="eyebrow">404</p>
+    <h1 id="not-found-heading">Página <span class="accent">no encontrada.</span></h1>
+    <p>La página que buscas no está disponible.</p>
+    <a class="cta" href={routes.home.es}>Volver al inicio</a>
+  </section>
+
+  <section class="editorial-section" id="english" lang="en" tabindex="-1" aria-labelledby="english-heading">
+    <h2 id="english-heading">Page not found.</h2>
+    <p>The page you’re looking for is unavailable.</p>
+    <a class="cta" href={routes.home.en}>Back to the home page</a>
+  </section>
+</Layout>
+
+<style>
+  #english:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+</style>

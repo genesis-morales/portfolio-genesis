@@ -1,0 +1,4 @@
+# Propuesta: verificar soporte en la versión instalada antes de activar.
+[agents]
+max_threads = 3
+max_depth = 1

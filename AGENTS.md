@@ -1,0 +1,8 @@
+# Portfolio Génesis — instrucciones persistentes
+Objetivo: implementar el mockup aprobado V5.1 en el repositorio genesis-morales/portfolio-genesis, para empleo remoto y freelance. Leer docs/requirements.md, design-system.md, architecture.md, seo-geo.md, content-strategy.md, testing-strategy.md y implementation-plan.md antes de editar. La referencia visual está en docs/reference/portfolio-editorial-v5.1.html; la decisión posterior de no mostrar foto ni placeholder prevalece.
+- Primero inspeccionar git status, rama, archivos e instrucciones existentes; no descartar cambios. Proponer rama feat/portfolio-v5 y pedir aprobación antes de crearla o escribir. Nunca modificar main directamente.
+- Mantener Astro, TypeScript, Tailwind existentes; React solo para interactividad justificada. No actualizar dependencias sin motivo y aprobación.
+- No inventar experiencia, métricas, clientes, funcionalidades, testimonios, URLs ni disponibilidad. No publicar teléfono, foto, datos de CAPCA ni código privado. Verificar enlaces y CV antes de publicar.
+- El agente principal coordina especialistas; asignar archivos sin solapamiento. Revisiones independientes de solo lectura. Si no hay subagentes, ejecutar los roles secuencialmente.
+- Una fase por turno; presentar plan y archivos antes de cambios, luego evidencia de pruebas, diff, riesgos y pendientes. No commit, push, merge, despliegue ni cambios externos sin autorización específica. No declarar pruebas no ejecutadas como aprobadas.
+- No introducir backend, formularios con almacenamiento, tracking ni servicios de pago sin autorización. No prometer posicionamiento SEO/GEO.
